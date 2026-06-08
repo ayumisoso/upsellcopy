@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Compra Aprovada — Oferta Especial</title>
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RESET GLOBAL
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ============================================================
+       CSS VARIABLES — Dark Premium Palette
+    ============================================================ */
+    :root {
+      --bg:         #0a0a0c;
+      --bg-card:    #111116;
+      --text:       #ffffff;
+      --text-muted: #9090a0;
+      --gold:       #d4af37;
+      --gold-dim:   rgba(212, 175, 55, 0.12);
+      --red-start:  #d91a2a;
+      --red-end:    #8b0000;
+      --btn-grad:   linear-gradient(135deg, #d91a2a 0%, #8b0000 100%);
+      --radius:     16px;
+      --radius-sm:  12px;
+    }
+
+    /* ============================================================
+       BODY
+    ============================================================ */
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 28% at 50% 0%,   rgba(212,175,55,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 22% at 50% 100%, rgba(139,0,0,0.06)    0%, transparent 55%);
+    }
+
+    /* ============================================================
+       WRAPPER — max-width 640px, padding mobile-first
+    ============================================================ */
+    .page-wrapper {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+
+    /* ============================================================
+       SEÇÃO 1 — SELO DOURADO "COMPRA APROVADA"
+    ============================================================ */
+    .seal-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+      animation: fadeDown 0.55s ease both;
+    }
+
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 22px;
+      border: 1.5px solid var(--gold);
+      border-radius: 100px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       SEÇÃO 2 — HEADLINE
+    ============================================================ */
+    .headline-block {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .headline-block h1 {
+      font-size: clamp(1.45rem, 5.5vw, 1.95rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .headline-block h1 .gold { color: var(--gold); }
+
+    .headline-block .sub {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SEÇÃO 3 — BANNER DE OFERTA (imagem panorâmica ~5:1)
+
+       ESTRATÉGIA:
+       - margin-left/right negativos iguais ao padding do wrapper
+         fazem a imagem sangrar até as bordas da tela no mobile.
+       - width: 100% + height: auto = proporção NUNCA distorcida.
+       - box-shadow com glow avermelhado destaca do fundo escuro.
+    ============================================================ */
+    .banner-section {
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .banner-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--red-start);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    /* Container: sangra as bordas no mobile */
+    .banner-container {
+      margin-left: -20px;
+      margin-right: -20px;
+      overflow: hidden;
+      position: relative;
+      /* Glow avermelhado externo */
+      box-shadow:
+        0 0 0 1px rgba(217,26,42,0.22),
+        0 6px 48px rgba(217,26,42,0.38),
+        0 0 90px rgba(217,26,42,0.14);
+    }
+
+    /* Imagem: width 100%, height auto — proporção preservada */
+    .banner-container img {
+      display: block;
+      width: 100%;
+      height: auto;    /* NUNCA distorce — mantém ratio original */
+    }
+
+    /* Overlay escurece levemente bordas laterais e inferior */
+    .banner-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right,  rgba(10,10,12,0.3) 0%, transparent 18%),
+        linear-gradient(to left,   rgba(10,10,12,0.3) 0%, transparent 18%),
+        linear-gradient(to bottom, transparent 55%,   rgba(10,10,12,0.55) 100%);
+      pointer-events: none;
+    }
+
+    /* Em telas maiores que o wrapper, volta a ter bordas arredondadas */
+    @media (min-width: 680px) {
+      .banner-container {
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: var(--radius);
+      }
+    }
+
+    /* ============================================================
+       SEÇÃO 4 — COPY BLOCK
+    ============================================================ */
+    .copy-section {
+      margin-bottom: 36px;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .copy-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.45);
+    }
+
+    /* Linha dourada no topo do card */
+    .copy-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .copy-card p {
+      font-size: 0.95rem;
+      color: #d0d0e0;
+      line-height: 1.85;
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       SEÇÃO 5 — CTAs
+    ============================================================ */
+    .cta-section {
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+
+    .cta-hint {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* Botão Upsell Principal — pulsante */
+    .btn-upsell {
+      display: block;
+      width: 100%;
+      padding: 20px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--btn-grad);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.82rem, 3.4vw, 0.98rem);
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        0 4px 22px rgba(217,26,42,0.45),
+        0 0 40px rgba(217,26,42,0.18);
+      animation: pulse-cta 2.5s ease-in-out infinite;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-upsell:hover,
+    .btn-upsell:focus {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 8px 32px rgba(217,26,42,0.55), 0 0 60px rgba(217,26,42,0.22);
+      outline: none;
+    }
+
+    .btn-upsell .line-from {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.72;
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .btn-upsell .line-main  { display: block; font-size: 1.05em; font-weight: 900; }
+    .btn-upsell .line-price { display: block; font-size: 1em;    font-weight: 900; margin-top: 2px; }
+
+    @keyframes pulse-cta {
+      0%, 100% { box-shadow: 0 4px 22px rgba(217,26,42,0.45), 0 0 0 0 rgba(217,26,42,0.22); }
+      50%       { box-shadow: 0 4px 22px rgba(217,26,42,0.45), 0 0 0 10px rgba(217,26,42,0); }
+    }
+
+    /* CTA Secundário — ghost link */
+    .cta-secondary { text-align: center; margin-top: 20px; }
+
+    .btn-ghost {
+      display: inline-block;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(144,144,160,0.4);
+      text-underline-offset: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 4px;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: #c0c0d0; }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 36px auto;
+    }
+
+    /* ============================================================
+       RODAPÉ
+    ============================================================ */
+    .footer-note {
+      text-align: center;
+      font-size: 0.66rem;
+      color: rgba(144,144,160,0.45);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       ANIMAÇÕES
+    ============================================================ */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       BREAKPOINT — tablets (≥480px)
+    ============================================================ */
+    @media (min-width: 480px) {
+      .page-wrapper { padding: 44px 32px 80px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <main class="page-wrapper">
+
+    <!-- ======================================================
+         SEÇÃO 1 — SELO COMPRA APROVADA
+    ====================================================== -->
+    <div class="seal-wrap">
+      <span class="seal">✓ Compra inicial aprovada</span>
+    </div>
+
+    <!-- ======================================================
+         SEÇÃO 2 — HEADLINE
+    ====================================================== -->
+    <div class="headline-block">
+      <h1>
+        Você acaba de dar o<br />
+        <span class="gold">primeiro passo…</span>
+      </h1>
+      <p class="sub">Mas a melhor parte ainda está aqui. Confira abaixo.</p>
+    </div>
+
+    <!-- ======================================================
+         SEÇÃO 3 — BANNER DE OFERTA (imagem panorâmica)
+
+         IMPORTANTE PARA O DEPLOY:
+         Coloque o arquivo "468dce4363cc4bbfb81a6a27c27feb53.jpeg"
+         na MESMA PASTA que este HTML. A imagem é panorâmica (~5:1),
+         width:100% + height:auto preserva a proporção sem distorção.
+    ====================================================== -->
+    <div class="banner-section">
+      <p class="banner-label">🔥 Oferta única — disponível agora</p>
+      <div class="banner-container">
+        <img
+          src="468dce4363cc4bbfb81a6a27c27feb53.jpeg"
+          alt="Oferta Única"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <!-- ======================================================
+         SEÇÃO 4 — COPY
+    ====================================================== -->
+    <div class="copy-section">
+      <div class="copy-card">
+        <p>
+          Você chegou no lugar certo. Aqui você tem acesso a conteúdos exclusivos
+          que não posto em nenhum outro lugar. Dentro do VIP você vai encontrar
+          meu número do WhatsApp — me chama lá pra ter ainda mais acesso e
+          proximidade. Aproveite, você já faz parte de um espaço único.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ======================================================
+         SEÇÃO 5 — CTAs
+    ====================================================== -->
+    <div class="cta-section">
+
+      <p class="cta-hint">🔥 Oferta exclusiva por tempo limitado</p>
+
+      <!-- Botão principal — Upsell pulsante -->
+      <a
+        href="https://paylume.fans/c/checkout-upsell"
+        class="btn-upsell"
+        aria-label="Aproveitar oferta especial de upsell"
+      >
+        <span class="line-from">De R$ 29,90</span>
+        <span class="line-main">QUERO APROVEITAR</span>
+        <span class="line-price">por apenas R$ 19,90</span>
+      </a>
+
+      <!-- CTA secundário — entrega inicial (ghost) -->
+      <div class="cta-secondary">
+        <a
+          href="https://drive.google.com/drive/folders/1wfhLUwDZbRPtvlP9Y0d_RKIpDsI15P8D?usp=sharing"
+          class="btn-ghost"
+          aria-label="Acessar apenas o conteúdo já adquirido"
+        >
+          Não, obrigado. Quero apenas acessar o conteúdo que já adquiri.
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ======================================================
+         RODAPÉ
+    ====================================================== -->
+    <div class="divider"></div>
+    <p class="footer-note">🔒 Transação segura e criptografada. Sua privacidade é 100% protegida.</p>
+
+  </main>
+</body>
+</html>
